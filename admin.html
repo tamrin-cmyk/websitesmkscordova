@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin — SMKS Cordova Tebo</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">🎓 Admin Cordova</div>
+      <button class="sidebar-btn active" data-tab="ppdb">📋 Data PPDB</button>
+      <button class="sidebar-btn" data-tab="news">📰 Berita</button>
+      <button class="sidebar-btn" data-tab="majors">💻 Jurusan</button>
+      <button class="sidebar-btn" data-tab="settings">⚙️ Pengaturan</button>
+      <button class="sidebar-btn" id="logoutBtn" style="margin-top:auto;">🚪 Keluar</button>
+    </aside>
+
+    <main class="admin-main">
+      <section id="tab-ppdb" class="admin-section active">
+        <h2>Data Pendaftar PPDB</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>NISN</th>
+                <th>Asal Sekolah</th>
+                <th>WhatsApp</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="ppdbTableBody">
+              <tr><td colspan="6">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-news" class="admin-section">
+        <h2>Manajemen Berita & Pengumuman</h2>
+        <div class="form-card" style="margin:20px 0; max-width:100%;">
+          <form id="newsForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Judul Berita</label>
+                <input type="text" id="newsTitle" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Kategori</label>
+                <input type="text" id="newsCategory" class="form-control" value="Pengumuman" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Isi Berita</label>
+              <textarea id="newsContent" class="form-control" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Tambah Berita</button>
+          </form>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Judul</th><th>Kategori</th><th>Tanggal</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="newsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-majors" class="admin-section">
+        <h2>Manajemen Program Keahlian</h2>
+        <div class="form-card" style="margin:20px 0; max-width:100%;">
+          <form id="majorForm">
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Kode</label>
+                <input type="text" id="majorCode" class="form-control" placeholder="TKJ" required />
+              </div>
+              <div class="form-group">
+                <label>Nama Jurusan</label>
+                <input type="text" id="majorName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Ikon (Emoji)</label>
+                <input type="text" id="majorIcon" class="form-control" value="💻" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Deskripsi</label>
+              <textarea id="majorDesc" class="form-control" rows="2" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Tambah Jurusan</button>
+          </form>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Ikon</th><th>Kode</th><th>Nama Jurusan</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="majorsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="admin-section">
+        <h2>Pengaturan Identitas Sekolah</h2>
+        <div class="form-card" style="margin:20px 0; max-width:100%;">
+          <form id="settingsForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Nama Sekolah</label>
+                <input type="text" id="setName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>NPSN</label>
+                <input type="text" id="setNpsn" class="form-control" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Alamat Lengkap</label>
+              <input type="text" id="setAddress" class="form-control" required />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Telepon / WA</label>
+                <input type="text" id="setPhone" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="setEmail" class="form-control" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            <div id="settingsAlert" class="alert"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

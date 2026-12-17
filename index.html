@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMKS Cordova Tebo — Portal Resmi Sekolah</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <nav class="navbar">
+    <a href="#beranda" class="brand">
+      <div class="brand-badge">🎓</div>
+      <span>SMKS Cordova Tebo</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#jurusan">Jurusan</a></li>
+      <li><a href="#berita">Berita</a></li>
+      <li><a href="#ppdb">PPDB Online</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+      <li><a href="login.html" class="btn btn-primary" style="padding:8px 18px; color:white;">Admin</a></li>
+    </ul>
+  </nav>
+
+  <header class="container hero" id="beranda">
+    <div>
+      <div class="hero-pill">✨ NPSN: <span id="heroNpsn">70059323</span> • Kabupaten Tebo</div>
+      <h1>Mencetak Generasi <span>Unggul, Digital & Berakhlak</span></h1>
+      <p>Selamat datang di portal resmi SMKS Cordova Tebo. Pendidikan kejuruan modern berbasis teknologi dan praktik industri di Rimbo Ulu, Jambi.</p>
+      <div class="hero-actions">
+        <a href="#ppdb" class="btn btn-primary">Daftar PPDB Sekarang 🚀</a>
+        <a href="#jurusan" class="btn btn-soft">Lihat Program Keahlian</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-card-3d">
+        <div class="hero-emoji-3d">🏫</div>
+        <h3 id="schoolNameHero">SMKS Cordova Tebo</h3>
+        <p style="font-size:0.92rem; margin:6px 0 0;" id="schoolAddressHero">
+          Jalan Rinjani, Desa Suka Maju, Kec. Rimbo Ulu, Kab. Tebo, Jambi
+        </p>
+        <div class="mini-stats">
+          <div class="mini-stat bg-blue">
+            <strong id="statMajors">3</strong>
+            <span>Program Keahlian</span>
+          </div>
+          <div class="mini-stat bg-mint">
+            <strong id="statNews">2</strong>
+            <span>Berita & Info</span>
+          </div>
+          <div class="mini-stat bg-peach">
+            <strong>Swasta</strong>
+            <span>Status Sekolah</span>
+          </div>
+          <div class="mini-stat bg-pink">
+            <strong>SMK</strong>
+            <span>Bentuk Pendidikan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="profil" class="container">
+    <div class="section-header">
+      <h2>Profil & Identitas Sekolah</h2>
+      <p>Berkomitmen menghadirkan pendidikan vokasi yang relevan dengan perkembangan industri dan teknologi masa depan.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon bg-blue">🏛️</div>
+        <h3>Visi Sekolah</h3>
+        <p style="color:var(--text-muted); font-size:0.94rem;">Menjadi SMK unggulan yang menghasilkan lulusan kompeten, adaptif terhadap teknologi, mandiri, dan berkarakter mulia.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon bg-mint">🎯</div>
+        <h3>Misi Sekolah</h3>
+        <p style="color:var(--text-muted); font-size:0.94rem;">Menyelenggarakan pembelajaran praktik modern, pembinaan karakter, serta kemitraan aktif dengan dunia usaha dan industri.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon bg-peach">📍</div>
+        <h3>Lokasi Strategis</h3>
+        <p style="color:var(--text-muted); font-size:0.94rem;" id="profileAddress">Jalan Rinjani, Desa Suka Maju, Kecamatan Rimbo Ulu, Kabupaten Tebo, Provinsi Jambi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="jurusan" class="container">
+    <div class="section-header">
+      <h2>Program Keahlian</h2>
+      <p>Pilih jurusan sesuai minat dan bakatmu untuk mempersiapkan karier terbaik di era digital.</p>
+    </div>
+    <div class="grid-3" id="majorsContainer">
+      <div class="card"><p>Memuat daftar jurusan...</p></div>
+    </div>
+  </section>
+
+  <section id="berita" class="container">
+    <div class="section-header">
+      <h2>Berita & Pengumuman</h2>
+      <p>Informasi terbaru seputar kegiatan, prestasi, dan agenda resmi sekolah.</p>
+    </div>
+    <div class="grid-3" id="newsContainer">
+      <div class="card"><p>Memuat berita terbaru...</p></div>
+    </div>
+  </section>
+
+  <section id="ppdb" class="container">
+    <div class="section-header">
+      <h2>Pendaftaran PPDB Online</h2>
+      <p>Isi formulir di bawah ini untuk mendaftar sebagai calon siswa baru SMKS Cordova Tebo.</p>
+    </div>
+    <div class="form-card">
+      <form id="ppdbForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fullName">Nama Lengkap</label>
+            <input type="text" id="fullName" class="form-control" placeholder="Contoh: Budi Santoso" required />
+          </div>
+          <div class="form-group">
+            <label for="nisn">NISN</label>
+            <input type="text" id="nisn" class="form-control" placeholder="10 digit NISN" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="originSchool">Asal Sekolah (SMP/MTs)</label>
+            <input type="text" id="originSchool" class="form-control" placeholder="Contoh: SMPN 1 Rimbo Ulu" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Nomor WhatsApp</label>
+            <input type="tel" id="phone" class="form-control" placeholder="0812xxxxxxxx" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="majorSelect">Pilihan Jurusan</label>
+          <select id="majorSelect" class="form-control" required>
+            <option value="">-- Memuat jurusan --</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="ppdbSubmitBtn">
+          Kirim Formulir Pendaftaran
+        </button>
+        <div id="ppdbAlert" class="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="kontak" class="container">
+    <div class="section-header">
+      <h2>Hubungi Kami</h2>
+      <p>Ada pertanyaan mengenai sekolah atau pendaftaran? Tim kami siap membantu.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon bg-pink">📍</div>
+        <h3>Alamat</h3>
+        <p id="contactAddress" style="color:var(--text-muted); font-size:0.92rem;">Jalan Rinjani, Desa Suka Maju, Kec. Rimbo Ulu, Kab. Tebo, Jambi</p>
+      </div>
+      <div class="card">
+        <div class="card-icon bg-yellow">📞</div>
+        <h3>Telepon / WA</h3>
+        <p id="contactPhone" style="color:var(--text-muted); font-size:0.92rem;">+62 812-0000-0000</p>
+      </div>
+      <div class="card">
+        <div class="card-icon bg-blue">✉️</div>
+        <h3>Email</h3>
+        <p id="contactEmail" style="color:var(--text-muted); font-size:0.92rem;">info@smkscordovatebo.sch.id</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="yearNow"></span> <strong id="footerSchoolName">SMKS Cordova Tebo</strong> • NPSN 70059323 • All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

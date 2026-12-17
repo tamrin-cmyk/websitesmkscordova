@@ -1,0 +1,44 @@
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 36px;
+  }
+  .hero p { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .visual-card-3d { transform: none; max-width: 480px; margin: 0 auto; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .admin-layout { grid-template-columns: 1fr; }
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 16px;
+  }
+  .sidebar-brand {
+    width: 100%;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+  }
+  .sidebar-btn { width: auto; padding: 8px 14px; font-size: 0.85rem; }
+}
+
+@media (max-width: 680px) {
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 16px;
+    flex-direction: column;
+    box-shadow: var(--shadow-3d);
+    display: none;
+  }
+  .nav-links.open { display: flex; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .form-card { padding: 22px; }
+  .admin-main { padding: 18px; }
+}
